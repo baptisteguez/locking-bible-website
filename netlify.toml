@@ -2,7 +2,7 @@
 # Publishes ONLY the deploy/ folder so private repo files (CLAUDE.md, source
 # images) are never served on lockingbible.com.
 [build]
-  command = "rm -rf deploy && mkdir -p deploy && cp index.html 404.html sitemap.xml robots.txt icon.png favicon.png favicon.ico apple-touch-icon.png og-image.png deploy/ && cp -R privacy support terms assets nosocialbrainrot deploy/"
+  command = "rm -rf deploy && mkdir -p deploy && cp index.html 404.html sitemap.xml robots.txt icon.png favicon.png favicon.ico apple-touch-icon.png og-image.png deploy/ && cp -R privacy support terms assets nosocialbrainrot lucid deploy/"
   publish = "deploy"
 
 # Old Locking Bible URLs and typos land on the right page.
@@ -38,6 +38,31 @@
 [[redirects]]
   from = "/nosocialbrainrot/support"
   to = "/nosocialbrainrot/support/index.html"
+  status = 200
+  force = true
+
+# Lucid (anciennement No Social Brainrot) : URLs sans slash final en 200 (Apple les vérifie).
+[[redirects]]
+  from = "/lucid"
+  to = "/lucid/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lucid/privacy"
+  to = "/lucid/privacy/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lucid/terms"
+  to = "/lucid/terms/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lucid/support"
+  to = "/lucid/support/index.html"
   status = 200
   force = true
 
